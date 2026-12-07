@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Cluelessly Setup 1.0.0.exe",
+    "folder": "cluelessly",
+    "parts": [
+      "00.part",
+      "01.part",
+      "02.part",
+      "03.part",
+      "04.part",
+      "05.part",
+      "06.part",
+      "07.part",
+      "08.part",
+      "09.part",
+      "10.part"
+    ],
+    "sha256": "770a24b2dca34440c49e6f27d6957e8418236ddd8392e591d7f4c5bc9e074845"
+  },
+  {
+    "name": "Outpost.exe",
+    "folder": "outpost",
+    "parts": [
+      "00.part",
+      "01.part"
+    ],
+    "sha256": "34206b1a7e6acbfc5768237df43a9d26e30621a8c836ca30737e814c65b2ea9c"
+  }
+]

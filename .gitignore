@@ -1,0 +1,4 @@
+.env
+.cluelessly-data/
+node_modules/
+downloads/*.exe
