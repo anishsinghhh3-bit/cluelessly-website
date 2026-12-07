@@ -58,9 +58,9 @@ function createSupabaseStore({ supabaseUrl, secretKey, encryptionSecret }) {
   async function request(pathname, { method = 'GET', body, prefer } = {}) {
     const headers = {
       apikey: secretKey,
-      Authorization: `Bearer ${secretKey}`,
       'Content-Type': 'application/json'
     };
+    if (!secretKey.startsWith('sb_secret_')) headers.Authorization = `Bearer ${secretKey}`;
     if (prefer) headers.Prefer = prefer;
 
     const response = await fetch(`${restUrl}${pathname}`, {

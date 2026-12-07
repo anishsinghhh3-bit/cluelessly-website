@@ -4,6 +4,7 @@ const { spawn } = require('node:child_process');
 const { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } = require('node:crypto');
 const { createReadStream, existsSync, readFileSync, realpathSync, statSync } = require('node:fs');
 const { createServer } = require('node:http');
+const { isIP } = require('node:net');
 const path = require('node:path');
 const { promisify } = require('node:util');
 const { createSupabaseStore } = require('./supabase-db');
@@ -120,6 +121,8 @@ function checkRateLimit(key, maxHits = 20, windowMs = 10 * 60 * 1000) {
 }
 
 function clientIp(request) {
+  const edgeClientIp = request.headers['cf-connecting-ip'];
+  if (isRender && typeof edgeClientIp === 'string' && isIP(edgeClientIp)) return edgeClientIp;
   return String(request.socket?.remoteAddress || '127.0.0.1');
 }
 
